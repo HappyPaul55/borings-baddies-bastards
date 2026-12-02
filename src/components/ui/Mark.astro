@@ -16,17 +16,21 @@ const { class: className = "", size = 32 } = Astro.props;
   focusable="false"
 >
   <rect width="64" height="64" rx="14" fill="#FFD400"></rect>
-  <text
-    x="32"
-    y="42"
-    text-anchor="middle"
-    fill="#0C0D0A"
-    stroke="#0C0D0A"
-    stroke-width="1"
-    stroke-linejoin="round"
-    font-family="'Space Grotesk','Segoe UI',ui-sans-serif,system-ui,sans-serif"
-    font-weight="700"
-    font-size="30"
-    letter-spacing="-1">B3</text
-  >
+  <!-- The favicon's B3 at 160%, inset to 140% so the yellow tile keeps its
+       silhouette against the ink header and footer. -->
+  <g transform="translate(32 32) scale(1.4) translate(-32 -32)">
+    <text
+      x="32"
+      y="42"
+      text-anchor="middle"
+      fill="#0C0D0A"
+      stroke="#0C0D0A"
+      stroke-width="1"
+      stroke-linejoin="round"
+      font-family="'Space Grotesk','Segoe UI',ui-sans-serif,system-ui,sans-serif"
+      font-weight="700"
+      font-size="30"
+      letter-spacing="-1">B3</text
+    >
+  </g>
 </svg>

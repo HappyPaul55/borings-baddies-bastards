@@ -28,6 +28,7 @@ bun run preview  # serve the built site
 bun run check    # astro check — types for everything except the tests
 bun test         # unit tests for the rules engine, Game class and word service
 bun run icons    # regenerate public/icons from public/icons/brand-mark.svg
+bun run cards    # render public/og-image.png and .github/social-preview.png
 ```
 
 Use **Bun** for everything: `bun` (never `npm`) and `bunx` (never `npx`). The

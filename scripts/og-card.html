@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>B3 — social card</title>
+    <style>
+      /*
+       * One source layout, two social sizes. The card fills the viewport and
+       * every size is stated against a 630px-tall reference (1rem = 10px there,
+       * so the numbers below read in the same units the design was drawn in),
+       * which is what lets the 1200×630 Open Graph card and the 1280×640 GitHub
+       * social preview come out of this one file. Render it with
+       * `bun run cards` rather than opening it and taking a screenshot by hand.
+       */
+      @font-face {
+        font-family: "Space Grotesk";
+        font-weight: 300 700;
+        src: url("../public/fonts/space-grotesk-latin.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Space Mono";
+        font-weight: 400;
+        src: url("../public/fonts/space-mono-latin-400.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Space Mono";
+        font-weight: 700;
+        src: url("../public/fonts/space-mono-latin-700.woff2") format("woff2");
+      }
+
+      * {
+        margin: 0;
+        box-sizing: border-box;
+      }
+      html {
+        /* 630px ÷ 63 = 10px, the reference the sizes below were drawn at. */
+        font-size: calc(100vh / 63);
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+      }
+      body {
+        position: relative;
+        overflow: hidden;
+        background-color: #0c0d0a;
+        background-image: radial-gradient(
+          rgba(250, 250, 244, 0.09) 1px,
+          transparent 1.5px
+        );
+        background-size: 24px 24px;
+        color: #fafaf4;
+        font-family: "Space Grotesk", sans-serif;
+        display: flex;
+        flex-direction: column;
+      }
+      .rule {
+        flex: none;
+        height: 0.7rem;
+        background: #ffd400;
+      }
+      main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6rem;
+        padding: 0 6rem;
+      }
+      .mark {
+        flex: none;
+        width: 17rem;
+        height: 17rem;
+        border-radius: 3.74rem;
+        background: #ffd400;
+        display: grid;
+        place-items: center;
+        box-shadow: 1.3rem 1.3rem 0 rgba(250, 250, 244, 0.13);
+      }
+      .mark svg {
+        display: block;
+        width: 17rem;
+        height: 17rem;
+      }
+      .copy {
+        max-width: 63rem;
+      }
+      .tag {
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.13em;
+        font-size: 1.75rem;
+        color: #ffd400;
+      }
+      h1 {
+        margin-top: 0.4rem;
+        font-size: 13rem;
+        line-height: 0.9;
+        letter-spacing: -0.05em;
+        font-weight: 700;
+        color: #fafaf4;
+      }
+      p {
+        margin-top: 2rem;
+        max-width: 57rem;
+        font-size: 2.35rem;
+        line-height: 1.45;
+        color: rgba(250, 250, 244, 0.72);
+      }
+      .chips {
+        margin-top: 2.6rem;
+        display: flex;
+        gap: 1.2rem;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-size: 1.65rem;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+      .chip {
+        padding: 0.8rem 1.7rem;
+        border: 0.16rem solid rgba(250, 250, 244, 0.28);
+        border-radius: 99rem;
+        color: rgba(250, 250, 244, 0.72);
+      }
+      .chip--accent {
+        border-color: #ffd400;
+        color: #ffd400;
+      }
+      footer {
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        padding: 1.5rem 6rem;
+        border-top: 0.1rem solid rgba(250, 250, 244, 0.16);
+        font-family: "Space Mono", monospace;
+        font-size: 1.45rem;
+        color: rgba(250, 250, 244, 0.5);
+      }
+      footer strong {
+        font-weight: 700;
+        color: #ffd400;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="rule"></div>
+    <main>
+      <div class="mark">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g transform="translate(32 32) scale(1.4) translate(-32 -32)">
+            <text
+              x="32"
+              y="42"
+              text-anchor="middle"
+              fill="#0C0D0A"
+              stroke="#0C0D0A"
+              stroke-width="1"
+              stroke-linejoin="round"
+              font-family="'Space Grotesk', sans-serif"
+              font-weight="700"
+              font-size="30"
+              letter-spacing="-1"
+            >B3</text>
+          </g>
+        </svg>
+      </div>
+      <div class="copy">
+        <div class="tag">// borings, baddies &amp; bastards</div>
+        <h1>B3</h1>
+        <p>
+          One phone, one word, three ways to lie. A pass-the-phone social
+          deduction game for 3–20 players.
+        </p>
+        <div class="chips">
+          <span class="chip">3–20 players</span>
+          <span class="chip">One phone</span>
+          <span class="chip chip--accent">Free</span>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <span>b3.happypaul55.com</span>
+      <span><strong>//</strong> no accounts, no ads</span>
+    </footer>
+    <div class="rule"></div>
+  </body>
+</html>
