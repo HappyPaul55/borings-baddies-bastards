@@ -1,16 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="B3 — Boring, Baddie &amp; Bastards">
-  <rect width="64" height="64" rx="14" fill="#FFD400"/>
-  <text
-    x="32"
-    y="42"
-    text-anchor="middle"
-    fill="#0C0D0A"
-    stroke="#0C0D0A"
-    stroke-width="1"
-    stroke-linejoin="round"
-    font-family="'Space Grotesk','Segoe UI',ui-sans-serif,system-ui,sans-serif"
-    font-weight="700"
-    font-size="30"
-    letter-spacing="-1"
-  >B3</text>
+  <defs>
+    <clipPath id="tile">
+      <rect width="64" height="64" rx="14" />
+    </clipPath>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#FFD400" />
+  <g clip-path="url(#tile)">
+    <g transform="translate(32 32) scale(1.6) translate(-32 -32)">
+      <text
+        x="32"
+        y="42"
+        text-anchor="middle"
+        fill="#0C0D0A"
+        stroke="#0C0D0A"
+        stroke-width="1"
+        stroke-linejoin="round"
+        font-family="'Space Grotesk','Segoe UI',ui-sans-serif,system-ui,sans-serif"
+        font-weight="700"
+        font-size="30"
+        letter-spacing="-1"
+      >B3</text>
+    </g>
+  </g>
 </svg>
